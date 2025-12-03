@@ -24,12 +24,6 @@ gmawgs --help
 For detailed instructions, including database setup, full usage options, and output interpretation, please visit the **[User Manual](User-Manual)**.
 
 * 👉 **[User Manual](User-Manual)** : **Go here for the Full Documentation.**
-    * [Installation Guide](User-Manual#installation)
-    * [Database Setup (Essential)](User-Manual#database)
-    * [Usage & Options](User-Manual#usage)
-    * [Output Files Explained](User-Manual#output)
-
-* **[Source Code](https://github.com/IRCGP-Lab/gmawgs)** : Return to the main repository.
 
 ---
 
