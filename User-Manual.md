@@ -5,16 +5,20 @@ conda create -n GMA -c shyun -c bioconda -c conda-forge gma
 
 # Activate environment
 conda activate GMA
+
 </code></pre><h3>Verification</h3><pre><code>gmawgs --help
+
 </code></pre><h2>&lt;a id="database"&gt;&lt;/a&gt;3. Database Preparation</h2><p>The <strong>Kraken2 Database</strong> is <strong>NOT</strong> included due to size limits.</p><h3>Download Pre-built Database (Recommended)</h3><pre><code>mkdir -p /path/to/Kraken2_DB
 wget [https://genome-idx.s3.amazonaws.com/kraken/k2_standard_20240605.tar.gz](https://genome-idx.s3.amazonaws.com/kraken/k2_standard_20240605.tar.gz)
 tar -xvzf k2_standard_20240605.tar.gz -C /path/to/Kraken2_DB
+
 </code></pre><h2>&lt;a id="usage"&gt;&lt;/a&gt;4. Usage and Arguments</h2><h3>Basic Command</h3><pre><code>gmawgs \
   -i /path/to/raw_fastq_dir \
   -o /path/to/output_dir \
   -d /path/to/Kraken2_DB \
   --run-tbprofiler \
   --pdf
+
 </code></pre><h3>Key Options</h3>
 Option | Description | Required
 -- | -- | --
@@ -37,6 +41,7 @@ Option | Description | Required
 ├── 9_TBProfiler/          # TB-Profiler results
 ├── Reports_PDF/           # [Final] Clinical PDF Reports
 └── GMA_{BatchID}.Integrated_Report.xlsx  # [Final] Integrated Summary
+
 </code></pre><h2>&lt;a id="slurm"&gt;&lt;/a&gt;6. HPC Slurm Execution</h2><p>For analyzing large datasets on an HPC cluster, use <strong>Slurm Job Arrays</strong>.</p><h3>Example Submission Script</h3><pre><code>#!/bin/bash
 #SBATCH -J GMA_Analysis
 #SBATCH -N 1
@@ -50,6 +55,7 @@ conda activate GMA
 
 # 2. Run GMA
 gmawgs -i ./raw -o ./out -d ./db -s "Sample_Name" -t 16
+
 </code></pre><h2>&lt;a id="methodology"&gt;&lt;/a&gt;7. Methodology and References</h2><h3>Drug Resistance</h3><ul><li><p><strong>WHO Catalogue (2nd ed):</strong> World Health Organization. (2021).</p></li><li><p><strong>TB-Profiler:</strong> Phelan, J.E., et al. (2019). <em>Genome Medicine</em>.</p></li></ul><h3>Lineage &amp; Typing</h3><ul><li><p><strong>Lineage (SNP barcodes):</strong> Napier, G., et al. (2020). <em>BMC Genomics</em>.</p></li><li><p><strong>Spoligotyping:</strong> Xia, E., et al. (2016). <em>Genome Medicine</em>.</p></li></ul><h3>Annotation</h3><ul><li><p><strong>SnpEff:</strong> Cingolani, P., et al. (2012). <em>Fly</em>.</p></li></ul><h2>&lt;a id="citation"&gt;&lt;/a&gt;8. Citation</h2><p>If you use GMA in your research, please cite:</p><blockquote><p><strong>Kim et al. (2024).</strong> "GenoMycAnalyzer: a web-based tool for species and drug resistance prediction for Mycobacterium genomes". <em>BMC Genomics</em>. <a href="https://link.springer.com/article/10.1186/s12864-024-10320-3" title="null">Link</a></p></blockquote><ul><li><p><strong>GitHub:</strong> <a href="https://github.com/IRCGP-Lab/gmawgs" title="null">https://github.com/IRCGP-Lab/gmawgs</a></p></li></ul><!--EndFragment-->
 </body>
 </html>📘 GenoMycAnalyzer (GMA)
@@ -105,9 +111,11 @@ conda create -n GMA -c shyun -c bioconda -c conda-forge gma
 conda activate GMA
 
 
+
 Verification
 
 gmawgs --help
+
 
 
 <a id="database"></a>3. Database Preparation
@@ -121,6 +129,7 @@ wget [https://genome-idx.s3.amazonaws.com/kraken/k2_standard_20240605.tar.gz](ht
 tar -xvzf k2_standard_20240605.tar.gz -C /path/to/Kraken2_DB
 
 
+
 <a id="usage"></a>4. Usage and Arguments
 
 Basic Command
@@ -131,6 +140,7 @@ gmawgs \
   -d /path/to/Kraken2_DB \
   --run-tbprofiler \
   --pdf
+
 
 
 Key Options
@@ -193,6 +203,7 @@ Output_Directory/
 └── GMA_{BatchID}.Integrated_Report.xlsx  # [Final] Integrated Summary
 
 
+
 <a id="slurm"></a>6. HPC Slurm Execution
 
 For analyzing large datasets on an HPC cluster, use Slurm Job Arrays.
@@ -212,6 +223,7 @@ conda activate GMA
 
 # 2. Run GMA
 gmawgs -i ./raw -o ./out -d ./db -s "Sample_Name" -t 16
+
 
 
 <a id="methodology"></a>7. Methodology and References
