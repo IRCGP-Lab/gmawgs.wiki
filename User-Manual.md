@@ -42,8 +42,8 @@ conda create -n GMA -c shyun -c bioconda -c conda-forge gma=1.1.7
 # Activate environment
 conda activate GMA
 ```
-<br>
 Give the version (`gma=1.1.7`). Without it, conda installs GMA v2 (`gma` 2.x), which is a different program.
+<br>
 
 **Verification**
 <br>
