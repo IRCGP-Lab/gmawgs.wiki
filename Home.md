@@ -1,4 +1,6 @@
 # Welcome to GenoMycAnalyzer (GMA) Wiki
+> **Note (December 2026):** This repository holds GenoMycAnalyzer (GMA) v1 for whole-genome sequencing (conda package `gma` 1.1.x). It is kept for reproducibility and is no longer developed.
+> GMA v2, which analyses WGS, hybrid-capture and amplicon data in one package, is at https://github.com/IRCGP-Lab/gma.
 
 **GenoMycAnalyzer (GMA) CLI** is a comprehensive, automated bioinformatics pipeline designed for Whole Genome Sequencing (WGS) analysis of *Mycobacterium tuberculosis* (MTB).
 
@@ -8,9 +10,11 @@ It streamlines the entire process from raw data quality control to detailed clin
 
 To install GMA immediately via Conda:
 
+To install GMA v1 via Conda (the version must be given):
+
 ```bash
-# 1. Create environment & Install package
-conda create -n GMA -c shyun -c bioconda -c conda-forge gma
+# 1. Create environment & install package
+conda create -n GMA -c shyun -c bioconda -c conda-forge gma=1.1.7
 
 # 2. Activate environment
 conda activate GMA
@@ -18,6 +22,9 @@ conda activate GMA
 # 3. Check help message
 gmawgs --help
 ```
+
+Give the version (`gma=1.1.7`). Without it, conda installs GMA v2 (`gma` 2.x), which is a different program.
+TB-GPDB v1 results were produced with GMA 1.1.6 (`gma=1.1.6`).
 
 ## 📚 Documentation
 
